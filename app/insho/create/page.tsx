@@ -4,11 +4,9 @@ import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { supabase, type QuickWord } from '@/lib/supabase'
+import { chipStyle, optionSwatch } from '@/lib/palette'
 
 const KEYBOARD_OFF_KEY = 'keyboardOff'
-
-// F デザイン カラーブロック用アクセントカラー
-const ACCENTS = ['#ff2200', '#0033cc', '#00aa44', '#ff6600']
 
 // 1回の作成でまとめて作る質問（選択肢は全質問で共通）
 const DEFAULT_QUESTIONS = [
@@ -160,9 +158,9 @@ export default function CreateInsho() {
   }
 
   return (
-    <div className="min-h-screen" style={{ background: '#ffe600' }}>
+    <div className="min-h-screen">
       {/* ヘッダー */}
-      <header style={{ background: '#ffe600', borderBottom: '3px solid #000000' }}>
+      <header style={{ borderBottom: '3px solid #000000' }}>
         <div className="max-w-2xl mx-auto px-3 py-2 flex items-center gap-3">
           <Link href="/insho" className="font-black text-black hover:opacity-60 transition-opacity text-sm">← 戻る</Link>
           <span className="text-black/40 font-bold">|</span>
@@ -174,7 +172,7 @@ export default function CreateInsho() {
         <div style={{ background: '#ffffff', border: '2.5px solid #000000' }} className="p-4 space-y-4">
 
           {/* クイック入力パレット */}
-          <div style={{ background: '#ffe600', border: '2px solid #000000' }} className="p-3">
+          <div style={{ background: '#f2f2f2', border: '2px solid #000000' }} className="p-3">
             <div className="flex items-center justify-between mb-2 gap-2">
               <p className="text-sm font-black text-black whitespace-nowrap">⚡ クイック入力</p>
               <div className="flex items-center justify-end gap-1.5 flex-wrap">
@@ -182,7 +180,7 @@ export default function CreateInsho() {
                   type="button"
                   onClick={toggleKeyboardOff}
                   style={{
-                    background: keyboardOff ? '#ff2200' : '#ffffff',
+                    background: keyboardOff ? '#ff0000' : '#ffffff',
                     color: keyboardOff ? '#ffffff' : '#000000',
                     border: '1.5px solid #000000',
                   }}
@@ -196,7 +194,7 @@ export default function CreateInsho() {
                   type="button"
                   onClick={() => setDeleteMode((v) => !v)}
                   style={{
-                    background: deleteMode ? '#ff2200' : '#ffffff',
+                    background: deleteMode ? '#ff0000' : '#ffffff',
                     color: deleteMode ? '#ffffff' : '#000000',
                     border: '1.5px solid #000000',
                   }}
@@ -210,7 +208,7 @@ export default function CreateInsho() {
                   onClick={() => setShowAddWord((v) => !v)}
                   title="ワードを追加"
                   className="text-xs font-black whitespace-nowrap transition-opacity hover:opacity-60"
-                  style={{ color: '#0033cc' }}
+                  style={{ color: '#0070c0' }}
                 >
                   {showAddWord ? 'キャンセル' : '＋ 追加'}
                 </button>
@@ -232,7 +230,7 @@ export default function CreateInsho() {
                 <button
                   type="button"
                   onClick={handleAddWord}
-                  style={{ background: '#000000', color: '#ffe600' }}
+                  style={{ background: '#000000', color: '#ffff00' }}
                   className="text-sm font-black px-3 py-1.5 transition-opacity hover:opacity-80"
                 >
                   追加
@@ -250,9 +248,9 @@ export default function CreateInsho() {
                     type="button"
                     onClick={() => deleteMode ? deleteWord(w.id) : insertWord(w.word)}
                     style={{
-                      border: `2px solid ${deleteMode ? '#ff2200' : '#000000'}`,
+                      border: `2px solid ${deleteMode ? '#ff0000' : '#000000'}`,
                       background: deleteMode ? '#ffffff' : (focusedField ? '#000000' : '#ffffff'),
-                      color: deleteMode ? '#ff2200' : (focusedField ? '#ffe600' : '#000000'),
+                      color: deleteMode ? '#ff0000' : (focusedField ? '#ffff00' : '#000000'),
                     }}
                     className="text-sm px-2 py-0.5 font-bold transition-all"
                   >
@@ -262,7 +260,7 @@ export default function CreateInsho() {
               </div>
             )}
             {deleteMode ? (
-              <p className="text-xs font-bold mt-2" style={{ color: '#ff2200' }}>削除モード中: ワードを押すと削除されます</p>
+              <p className="text-xs font-bold mt-2" style={{ color: '#ff0000' }}>削除モード中: ワードを押すと削除されます</p>
             ) : !focusedField && (
               <p className="text-black/40 mt-1 leading-none" style={{ fontSize: '9px' }}>入力欄をクリックしてからワードを押すと入力されます</p>
             )}
@@ -287,7 +285,7 @@ export default function CreateInsho() {
                   required
                 />
                 {keyboardOff && title && (
-                  <button type="button" onClick={() => setTitle('')} style={{ border: '2px solid #000000', background: '#ffffff', color: '#ff2200' }} className="px-3 font-black hover:opacity-60 transition-opacity" title="クリア">✕</button>
+                  <button type="button" onClick={() => setTitle('')} style={{ border: '2px solid #000000', background: '#ffffff', color: '#ff0000' }} className="px-3 font-black hover:opacity-60 transition-opacity" title="クリア">✕</button>
                 )}
               </div>
             </div>
@@ -311,7 +309,7 @@ export default function CreateInsho() {
                       required
                     />
                     {keyboardOff && q && (
-                      <button type="button" onClick={() => updateQuestion(qi, '')} style={{ border: '2px solid #000000', background: '#ffffff', color: '#ff2200' }} className="px-3 font-black hover:opacity-60 transition-opacity" title="クリア">✕</button>
+                      <button type="button" onClick={() => updateQuestion(qi, '')} style={{ border: '2px solid #000000', background: '#ffffff', color: '#ff0000' }} className="px-3 font-black hover:opacity-60 transition-opacity" title="クリア">✕</button>
                     )}
                   </div>
                 </div>
@@ -322,7 +320,7 @@ export default function CreateInsho() {
                     {qi > 0 && (linked[qi] ? (
                       <span className="text-xs font-bold text-black/50">🔗 質問1と同じ</span>
                     ) : (
-                      <button type="button" onClick={() => relinkOptions(qi)} style={{ color: '#0033cc' }} className="text-xs font-black hover:opacity-60 transition-opacity">
+                      <button type="button" onClick={() => relinkOptions(qi)} style={{ color: '#0070c0' }} className="text-xs font-black hover:opacity-60 transition-opacity">
                         🔗 質問1に合わせる
                       </button>
                     ))}
@@ -330,7 +328,7 @@ export default function CreateInsho() {
                   <div className="space-y-2">
                     {optionsOf(qi).map((opt, i) => (
                       <div key={i} className="flex gap-2 items-center">
-                        <span className="w-5 h-5 flex-shrink-0" style={{ background: ACCENTS[i % 4] }} />
+                        <span className="w-5 h-5 flex-shrink-0" style={chipStyle(optionSwatch(i).fill)} />
                         <input
                           ref={(el) => { optionRefs.current[`${qi}-${i}`] = el }}
                           type="text"
@@ -338,21 +336,21 @@ export default function CreateInsho() {
                           onChange={(e) => updateOption(qi, i, e.target.value)}
                           onFocus={() => setFocusedField(`option-${qi}-${i}`)}
                           placeholder={`選択肢 ${i + 1}`}
-                          style={{ border: `2px solid ${ACCENTS[i % 4]}`, background: '#ffffff', color: '#000000' }}
+                          style={{ border: `2px solid ${optionSwatch(i).ink}`, background: '#ffffff', color: '#000000' }}
                           className="flex-1 px-3 py-1.5 focus:outline-none"
                           readOnly={keyboardOff}
                           inputMode={keyboardOff ? 'none' : 'text'}
                         />
                         {keyboardOff && opt && (
-                          <button type="button" onClick={() => updateOption(qi, i, '')} style={{ color: '#ff2200' }} className="text-lg font-black leading-none hover:opacity-60 transition-opacity" title="クリア">✕</button>
+                          <button type="button" onClick={() => updateOption(qi, i, '')} style={{ color: '#ff0000' }} className="text-lg font-black leading-none hover:opacity-60 transition-opacity" title="クリア">✕</button>
                         )}
                         {optionsOf(qi).length > 2 && (
-                          <button type="button" onClick={() => removeOption(qi, i)} style={{ color: '#ff2200' }} className="text-xl font-black leading-none hover:opacity-60 transition-opacity">×</button>
+                          <button type="button" onClick={() => removeOption(qi, i)} style={{ color: '#ff0000' }} className="text-xl font-black leading-none hover:opacity-60 transition-opacity">×</button>
                         )}
                       </div>
                     ))}
                   </div>
-                  <button type="button" onClick={() => addOption(qi)} style={{ color: '#0033cc' }} className="mt-2 text-sm font-black hover:opacity-60 transition-opacity">
+                  <button type="button" onClick={() => addOption(qi)} style={{ color: '#0070c0' }} className="mt-2 text-sm font-black hover:opacity-60 transition-opacity">
                     ＋ 選択肢を追加
                   </button>
                 </div>
@@ -362,7 +360,7 @@ export default function CreateInsho() {
             <button
               type="submit"
               disabled={loading}
-              style={{ background: '#000000', color: '#ffe600' }}
+              style={{ background: '#000000', color: '#ffff00' }}
               className="w-full font-black py-2.5 transition-opacity hover:opacity-80 disabled:opacity-50 text-lg"
             >
               {loading ? '作成中...' : '🚀 分割印象投票を作成する'}

@@ -33,7 +33,7 @@ export default function PdfPage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', background: '#000' }}>
       {/* ヘッダー */}
-      <header style={{ background: '#ffe600', borderBottom: '3px solid #000', flexShrink: 0 }}>
+      <header className="qol-metal" style={{ borderBottom: '3px solid #000', flexShrink: 0 }}>
         <div className="px-6 py-3 flex items-center gap-3">
           <Link href="/" className="font-black text-black hover:opacity-60 transition-opacity text-lg">←</Link>
           <span className="font-black text-black text-sm">📄 PDF</span>
@@ -57,7 +57,7 @@ export default function PdfPage() {
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '16px' }}>
             <p className="text-4xl">📄</p>
             <p className="font-black" style={{ color: '#fff' }}>PDFがまだ設定されていません</p>
-            <Link href="/" className="font-black px-6 py-2.5 hover:opacity-80 transition-opacity" style={{ background: '#ffe600', color: '#000' }}>
+            <Link href="/" className="font-black px-6 py-2.5 hover:opacity-80 transition-opacity" style={{ background: '#ffff00', color: '#000' }}>
               ← トップへ戻る
             </Link>
           </div>

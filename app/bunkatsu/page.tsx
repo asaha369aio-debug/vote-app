@@ -5,31 +5,29 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { supabase, type Poll } from '@/lib/supabase'
+import { accentEdge, cardSwatch } from '@/lib/palette'
 
 const VOTER_NAME_KEY = 'voterName'
 const SITE_AUTH_KEY = 'siteAuth'
 
 const th = {
-  pageBg: '#ffe600',
-  headerBg: '#ffe600',
   cardBg: '#ffffff', cardBorder: '#000000',
-  accents: ['#ff2200', '#0033cc', '#00aa44', '#ff6600'],
   titleColor: '#000000', mutedColor: '#444444',
-  primaryBg: '#000000', primaryText: '#ffe600',
+  primaryBg: '#000000', primaryText: '#ffff00',
   secondaryBorder: '#000000',
-  votedBg: '#00aa44', votedBorder: '#000000', votedText: '#ffffff',
+  votedBg: '#0070c0', votedBorder: '#000000', votedText: '#ffffff',
   numText: '#ffffff', numBg: '#000000',
-  dangerBg: '#ff2200', dangerText: '#ffffff',
-  cancelBg: '#ffe600', cancelText: '#000000',
-  fabBg: '#000000', fabText: '#ffe600',
+  dangerBg: '#ff0000', dangerText: '#ffffff',
+  cancelBg: '#ffff00', cancelText: '#000000',
+  fabBg: '#000000', fabText: '#ffff00',
   fabMenuBg: '#ffffff', fabMenuBorder: '#000000',
-  fabMenuPrimary: '#000000', fabMenuDanger: '#ff2200',
+  fabMenuPrimary: '#000000', fabMenuDanger: '#ff0000',
 }
 
 const cardStyle = (i: number): React.CSSProperties => ({
   background: th.cardBg,
   border: '2.5px solid #000000',
-  borderLeft: `6px solid ${th.accents[i % 4]}`,
+  ...accentEdge(cardSwatch(i).fill),
 })
 
 export default function BunkatsuPage() {
@@ -83,9 +81,9 @@ export default function BunkatsuPage() {
   if (!voterName) return null
 
   return (
-    <div className="min-h-screen" style={{ background: th.pageBg }}>
+    <div className="min-h-screen">
       {/* ヘッダー */}
-      <header style={{ background: th.headerBg, borderBottom: '3px solid #000000' }}>
+      <header style={{ borderBottom: '3px solid #000000' }}>
         <div className="max-w-2xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             {/* 機能選択へ戻る */}

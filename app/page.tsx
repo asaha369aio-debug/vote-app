@@ -5,20 +5,20 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 import { SITE_PASSWORD_MAX_LENGTH, SITE_PASSWORD_MIN_LENGTH, isValidSitePassword } from '@/lib/sitePasswordRules'
+import { BLUE, RED, SILVER, YELLOW, accentEdge } from '@/lib/palette'
 
 const VOTER_NAME_KEY = 'voterName'
 const SITE_AUTH_KEY = 'siteAuth'
 
 const th = {
-  pageBg: '#ffe600',
   cardBg: '#ffffff', cardBorder: '#000000',
   titleColor: '#000000', mutedColor: '#444444',
-  primaryBg: '#000000', primaryText: '#ffe600',
-  dangerBg: '#ff2200',
+  primaryBg: '#000000', primaryText: '#ffff00',
+  dangerBg: '#ff0000',
   inputBg: '#ffffff', inputBorder: '#000000', inputText: '#000000',
-  fabBg: '#000000', fabText: '#ffe600',
+  fabBg: '#000000', fabText: '#ffff00',
   fabMenuBg: '#ffffff', fabMenuBorder: '#000000',
-  fabMenuPrimary: '#000000', fabMenuDanger: '#ff2200',
+  fabMenuPrimary: '#000000', fabMenuDanger: '#ff0000',
 }
 
 const inputStyle: React.CSSProperties = {
@@ -26,12 +26,12 @@ const inputStyle: React.CSSProperties = {
   padding: '12px 16px', color: th.inputText, fontSize: '1rem', textAlign: 'center', outline: 'none',
 }
 
-// 全機能の定義（keyはfeature_flagsのkeyと対応）
+// 全機能の定義（keyはfeature_flagsのkeyと対応）。swatch はカード左端の色帯と矢印の色
 const FEATURES = [
-  { key: 'vote',    href: '/vote',    icon: '🗳️', label: '最終投票',   desc: 'リアルタイムで投票・集計',             accent: '#ff2200' },
-  { key: 'katten',  href: '/katten',  icon: '📊', label: '加点',   desc: '対象を選んでリアルタイム加点',         accent: '#0033cc' },
-  { key: 'enkaku',  href: '/enkaku',  icon: '📡', label: '遠隔加点', desc: '遠隔から対象を選んでリアルタイム加点', accent: '#00aa44' },
-  { key: 'bunkatsu_insho', href: '/insho', icon: '🧩', label: '分割印象投票', desc: '持ち票を好きな選択肢に分けて投票', accent: '#cc00ff' },
+  { key: 'vote',    href: '/vote',    icon: '🗳️', label: '最終投票',   desc: 'リアルタイムで投票・集計',             swatch: RED },
+  { key: 'katten',  href: '/katten',  icon: '📊', label: '加点',   desc: '対象を選んでリアルタイム加点',         swatch: YELLOW },
+  { key: 'enkaku',  href: '/enkaku',  icon: '📡', label: '遠隔加点', desc: '遠隔から対象を選んでリアルタイム加点', swatch: SILVER },
+  { key: 'bunkatsu_insho', href: '/insho', icon: '🧩', label: '分割印象投票', desc: '持ち票を好きな選択肢に分けて投票', swatch: BLUE },
 ]
 
 // 管理者がオン/オフできる機能キー
@@ -164,7 +164,7 @@ export default function Home() {
   // ===== パスワード画面 =====
   if (!siteAuthed) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-6" style={{ background: th.pageBg }}>
+      <div className="min-h-screen flex items-center justify-center px-6">
         <div style={{ background: th.cardBg, border: `2.5px solid ${th.cardBorder}`, padding: '32px', maxWidth: '360px', width: '100%' }}>
           <p className="text-4xl text-center mb-4">🔒</p>
           <h1 className="text-2xl font-black text-center mb-2" style={{ color: th.titleColor }}>パスワードを入力</h1>
@@ -184,7 +184,7 @@ export default function Home() {
   // ===== 名前入力画面 =====
   if (!voterName) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-6" style={{ background: th.pageBg }}>
+      <div className="min-h-screen flex items-center justify-center px-6">
         <div style={{ background: th.cardBg, border: `2.5px solid ${th.cardBorder}`, padding: '32px', maxWidth: '360px', width: '100%' }}>
           <p className="text-4xl text-center mb-4">👋</p>
           <h1 className="text-2xl font-black text-center mb-2" style={{ color: th.titleColor }}>ようこそ！</h1>
@@ -208,8 +208,8 @@ export default function Home() {
 
   // ===== 機能選択画面 =====
   return (
-    <div className="min-h-screen" style={{ background: th.pageBg }}>
-      <header style={{ background: th.pageBg, borderBottom: '3px solid #000000' }}>
+    <div className="min-h-screen">
+      <header style={{ borderBottom: '3px solid #000000' }}>
         <div className="max-w-2xl mx-auto px-3 py-2 flex items-center justify-between">
           <Image src="/qol_logo.png" alt="QOL" width={120} height={40} style={{ objectFit: 'contain' }} priority />
           <div className="flex items-center gap-2">
@@ -232,7 +232,7 @@ export default function Home() {
         {/* 管理者: 機能の表示/非表示コントロール */}
         {isAdmin && (
           <div style={{ background: '#000', border: '2.5px solid #000' }} className="p-4">
-            <p className="text-xs font-black mb-3" style={{ color: '#ffe600', letterSpacing: '0.1em' }}>🔧 管理者: 機能の表示設定</p>
+            <p className="text-xs font-black mb-3" style={{ color: '#ffff00', letterSpacing: '0.1em' }}>🔧 管理者: 機能の表示設定</p>
             <div className="flex flex-wrap items-center gap-2">
               {TOGGLEABLE_KEYS.map((key) => {
                 const f = FEATURES.find((f) => f.key === key)!
@@ -243,9 +243,10 @@ export default function Home() {
                     key={key}
                     onClick={() => togglePendingFlag(key)}
                     style={{
-                      background: enabled ? f.accent : '#333',
-                      color: '#fff',
-                      border: `2px solid ${changed ? '#ffe600' : (enabled ? f.accent : '#555')}`,
+                      background: enabled ? f.swatch.fill : '#333',
+                      color: enabled ? f.swatch.on : '#fff',
+                      // 未確定の変更は白い枠で示す（黄のボタンでも見分けられるように）
+                      border: `2px solid ${changed ? '#ffffff' : (enabled ? f.swatch.fill : '#555')}`,
                       padding: '5px 12px',
                       fontWeight: 900,
                       fontSize: '0.9rem',
@@ -261,9 +262,9 @@ export default function Home() {
                 onClick={confirmFlags}
                 disabled={!hasPendingChanges || savingFlags}
                 style={{
-                  background: hasPendingChanges ? '#ffe600' : '#333',
+                  background: hasPendingChanges ? '#ffff00' : '#333',
                   color: hasPendingChanges ? '#000' : '#777',
-                  border: '2px solid #ffe600',
+                  border: '2px solid #ffff00',
                   padding: '5px 12px',
                   fontWeight: 900,
                   fontSize: '0.9rem',
@@ -273,7 +274,7 @@ export default function Home() {
                 {savingFlags ? '反映中...' : '✅ 確定して全員に反映'}
               </button>
             </div>
-            <p className="text-xs font-black mt-4 mb-2" style={{ color: '#ffe600', letterSpacing: '0.1em' }}>🔑 管理者: 一般パスワードの変更</p>
+            <p className="text-xs font-black mt-4 mb-2" style={{ color: '#ffff00', letterSpacing: '0.1em' }}>🔑 管理者: 一般パスワードの変更</p>
             <div className="flex flex-wrap items-center gap-2">
               <input
                 type="text"
@@ -284,13 +285,13 @@ export default function Home() {
                 maxLength={SITE_PASSWORD_MAX_LENGTH}
                 aria-label="新しい一般パスワード"
                 className="flex-1 min-w-0 px-2 py-1 font-black focus:outline-none"
-                style={{ background: '#ffffff', color: '#000000', border: '2px solid #ffe600' }}
+                style={{ background: '#ffffff', color: '#000000', border: '2px solid #ffff00' }}
               />
               <button
                 onClick={saveSitePassword}
                 disabled={!newSitePassword || savingSitePassword}
                 className="font-black px-3 py-1 transition-opacity hover:opacity-80 disabled:opacity-40"
-                style={{ background: '#ffe600', color: '#000000', fontSize: '0.9rem' }}
+                style={{ background: '#ffff00', color: '#000000', fontSize: '0.9rem' }}
               >
                 {savingSitePassword ? '変更中...' : '変更'}
               </button>
@@ -311,12 +312,12 @@ export default function Home() {
 
               return isActive && isEnabled ? (
                 <Link key={f.key} href={f.href} className="block">
-                  <div className="flex items-center gap-3 px-4 py-3 transition-opacity hover:opacity-80 cursor-pointer" style={{ background: th.cardBg, border: '2.5px solid #000', borderLeft: `8px solid ${f.accent}` }}>
+                  <div className="flex items-center gap-3 px-4 py-3 transition-opacity hover:opacity-80 cursor-pointer" style={{ background: th.cardBg, border: '2.5px solid #000', ...accentEdge(f.swatch.fill, 8) }}>
                     <span className="text-3xl flex-shrink-0">{f.icon}</span>
                     <div className="flex-1">
                       <p className="text-lg font-black leading-tight" style={{ color: th.titleColor }}>{f.label}</p>
                     </div>
-                    <span className="text-2xl font-black" style={{ color: f.accent }}>→</span>
+                    <span className="text-2xl font-black" style={{ color: f.swatch.ink }}>→</span>
                   </div>
                 </Link>
               ) : (

@@ -19,11 +19,10 @@ const PDF_FILE = 'current.pdf'
 
 // テーマカラー
 const th = {
-  pageBg: '#ffe600',
   titleColor: '#000000',
   mutedColor: '#444444',
   primaryBg: '#000000',
-  primaryText: '#ffe600',
+  primaryText: '#ffff00',
 }
 
 // 挙手レコードの型
@@ -310,9 +309,9 @@ export default function EnkakuPage() {
   }
 
   return (
-    <div className="min-h-screen" style={{ background: th.pageBg }}>
+    <div className="min-h-screen">
       {/* ヘッダー */}
-      <header style={{ background: th.pageBg, borderBottom: '3px solid #000' }}>
+      <header style={{ borderBottom: '3px solid #000' }}>
         <div className="max-w-3xl mx-auto px-4 py-2 flex items-center gap-2" style={{ flexWrap: 'wrap' }}>
           {/* 左: 戻るボタン + ロゴ + ラベル */}
           <div className="flex items-center gap-2" style={{ flex: '0 0 auto' }}>
@@ -367,7 +366,7 @@ export default function EnkakuPage() {
                   onClick={handleNextPerson}
                   disabled={hands.length === 0}
                   className="font-black text-xs px-3 py-1.5 hover:opacity-80 transition-opacity disabled:opacity-40"
-                  style={{ background: '#00aa44', color: '#fff', border: '2px solid #000' }}
+                  style={{ background: '#ffff00', color: '#000', border: '2px solid #000' }}
                 >
                   次の人 →
                 </button>
@@ -376,7 +375,7 @@ export default function EnkakuPage() {
             <Link
               href="/enkaku/results"
               className="font-black text-xs px-3 py-1.5 hover:opacity-80 transition-opacity"
-              style={{ background: '#0033cc', color: '#fff', border: '2px solid #000' }}
+              style={{ background: '#0070c0', color: '#fff', border: '2px solid #000' }}
             >
               結果一覧
             </Link>
@@ -422,11 +421,11 @@ export default function EnkakuPage() {
 
             {/* PDFビューア */}
             {pdfLoading ? (
-              <div className="flex items-center justify-center" style={{ height: PDF_HEIGHT, border: '2.5px solid #000', background: '#f5f5f5' }}>
+              <div className="flex items-center justify-center" style={{ height: PDF_HEIGHT, border: '2.5px solid #000', background: '#f2f2f2' }}>
                 <p className="font-black" style={{ color: th.mutedColor }}>読み込み中...</p>
               </div>
             ) : pdfUrl ? (
-              <div ref={pdfContainerCallback} style={{ border: '2.5px solid #000', position: 'relative', background: '#f5f5f5' }}>
+              <div ref={pdfContainerCallback} style={{ border: '2.5px solid #000', position: 'relative', background: '#f2f2f2' }}>
                 <PdfViewer
                   pdfUrl={pdfUrl}
                   currentPage={currentPage}
@@ -467,7 +466,7 @@ export default function EnkakuPage() {
                   }}>
                     <span style={{
                       fontSize: '8rem', fontWeight: 900, lineHeight: 1,
-                      color: '#ffe600',
+                      color: '#ffff00',
                       textShadow: '0 0 12px #000, 0 0 4px #000',
                       WebkitTextStroke: '3px #000',
                     }}>
@@ -494,7 +493,7 @@ export default function EnkakuPage() {
                     <button
                       onClick={() => goToPage(currentPage + 1)}
                       className="font-black text-xs px-2 py-1 hover:opacity-80 transition-opacity"
-                      style={{ background: 'rgba(0,0,0,0.85)', color: '#ffe600', border: '1.5px solid #000' }}
+                      style={{ background: 'rgba(0,0,0,0.85)', color: '#ffff00', border: '1.5px solid #000' }}
                     >
                       →
                     </button>
@@ -512,7 +511,7 @@ export default function EnkakuPage() {
 
           {/* 右列: 挙手リスト（グリッドで左列と同じ高さに自動揃え） */}
           <div style={{ border: '2.5px solid #000', background: '#fff', display: 'flex', flexDirection: 'column' }}>
-            <div className="px-3 py-2 font-black text-xs" style={{ borderBottom: '2px solid #000', background: '#000', color: '#ffe600' }}>
+            <div className="px-3 py-2 font-black text-xs" style={{ borderBottom: '2px solid #000', background: '#000', color: '#ffff00' }}>
               ✋ 挙手 {hands.length > 0 && `(${hands.length})`}
             </div>
             {/* 5行分の高さでスクロール表示 */}
@@ -542,7 +541,7 @@ export default function EnkakuPage() {
                   className="font-black text-xs px-3 py-1.5 transition-all hover:opacity-80"
                   style={{
                     background: inputMode === mode ? '#000' : '#fff',
-                    color: inputMode === mode ? '#ffe600' : '#000',
+                    color: inputMode === mode ? '#ffff00' : '#000',
                     border: `2px solid #000`,
                   }}
                 >
@@ -583,7 +582,7 @@ export default function EnkakuPage() {
                 <button
                   onClick={clearCanvas}
                   className="absolute top-2 right-2 font-black text-xs px-2 py-1 hover:opacity-80"
-                  style={{ background: '#ff2200', color: '#fff', border: '1.5px solid #000' }}
+                  style={{ background: '#ff0000', color: '#fff', border: '1.5px solid #000' }}
                 >
                   クリア
                 </button>
@@ -636,7 +635,7 @@ export default function EnkakuPage() {
               onClick={handleSendScore}
               disabled={score === null}
               className="w-full font-black py-3 hover:opacity-80 transition-opacity disabled:opacity-40 active:scale-95"
-              style={{ background: '#ff2200', color: '#fff', border: '2.5px solid #000', fontSize: '1.1rem' }}
+              style={{ background: '#ff0000', color: '#fff', border: '2.5px solid #000', fontSize: '1.1rem' }}
             >
               {score ?? '?'}点を送る
             </button>

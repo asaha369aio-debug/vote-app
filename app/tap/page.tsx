@@ -12,16 +12,15 @@ const COLS = 5
 
 // テーマカラー（メインページと統一）
 const th = {
-  pageBg: '#ffe600',
   cardBg: '#ffffff',
   cardBorder: '#000000',
   titleColor: '#000000',
   mutedColor: '#444444',
   primaryBg: '#000000',
-  primaryText: '#ffe600',
-  playingBg: '#cc00ff',
-  playingBorder: '#9900cc',
-  dangerBg: '#ff2200',
+  primaryText: '#ffff00',
+  playingBg: '#0070c0',
+  playingBorder: '#000000',
+  dangerBg: '#ff0000',
 }
 
 // パッドの型定義
@@ -183,9 +182,9 @@ export default function TapPage() {
   ]
 
   return (
-    <div className="min-h-screen" style={{ background: th.pageBg }}>
+    <div className="min-h-screen">
       {/* ヘッダー */}
-      <header style={{ background: th.pageBg, borderBottom: '3px solid #000000' }}>
+      <header style={{ borderBottom: '3px solid #000000' }}>
         <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link href="/" className="font-black text-sm hover:opacity-70 transition-opacity" style={{ color: th.titleColor }}>
@@ -243,7 +242,7 @@ export default function TapPage() {
                       minHeight: '130px',
                       display: 'flex',
                       flexDirection: 'column',
-                      boxShadow: pad.playing ? '0 0 16px rgba(204,0,255,0.5)' : 'none',
+                      boxShadow: pad.playing ? '0 0 16px rgba(0,112,192,0.6)' : 'none',
                     }}
                   >
                     {/* タップ領域: アイコン＋ファイル名 */}

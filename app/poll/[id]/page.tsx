@@ -5,10 +5,8 @@ import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { playReveal, playTick, unlockSfx } from '@/lib/sfx'
 import { supabase, type Poll, type PollOption } from '@/lib/supabase'
+import { chipStyle, onTextShadow, optionSwatch } from '@/lib/palette'
 import { POINTS_DEFAULTS, fetchItemPoints } from '@/lib/pointsSettings'
-
-// F デザイン カラーブロック用カラー（結果バーに使用）
-const BAR_COLORS = ['#ff2200', '#0033cc', '#00aa44', '#ff6600', '#7700cc', '#007799']
 
 type VoteCount = { option_id: string; count: number }
 type VoteRecord = { option_id: string; voter_name: string | null }
@@ -227,7 +225,7 @@ export default function PollPage() {
 
   if (!poll || !pointsLoaded) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: '#ffe600' }}>
+      <div className="min-h-screen flex items-center justify-center">
         <p className="font-black text-black text-lg animate-pulse">読み込み中...</p>
       </div>
     )
@@ -238,17 +236,17 @@ export default function PollPage() {
     return (
       <>
       <div className="min-h-screen flex flex-col" style={{ background: '#111111' }}>
-        <div className="px-8 py-5 flex items-center justify-between" style={{ borderBottom: '3px solid #ffe600' }}>
-          <h1 className="text-xl font-black" style={{ color: '#ffe600' }}>{poll.question}</h1>
+        <div className="px-8 py-5 flex items-center justify-between" style={{ borderBottom: '3px solid #ffff00' }}>
+          <h1 className="text-xl font-black" style={{ color: '#ffff00' }}>{poll.question}</h1>
           {phase === 'ready' && <span className="font-black text-lg" style={{ color: '#888888' }}>⏳ 準備完了</span>}
-          {phase === 'suspense' && <span className="font-black text-lg animate-pulse" style={{ color: '#ff2200' }}>🎰 集計中...</span>}
-          {phase === 'revealed' && <span className="font-black text-lg" style={{ color: '#ffe600' }}>🎉 結果発表！</span>}
+          {phase === 'suspense' && <span className="font-black text-lg animate-pulse" style={{ color: '#ff0000' }}>🎰 集計中...</span>}
+          {phase === 'revealed' && <span className="font-black text-lg" style={{ color: '#ffff00' }}>🎉 結果発表！</span>}
         </div>
 
         <div className="flex-1 flex flex-col justify-center px-8 py-4">
-          <div className="flex w-full overflow-hidden" style={{ height: 'clamp(180px, 55vh, 480px)', border: '3px solid #ffe600' }}>
+          <div className="flex w-full overflow-hidden" style={{ height: 'clamp(180px, 55vh, 480px)', border: '3px solid #ffff00' }}>
             {options.map((opt, i) => {
-              const color = BAR_COLORS[i % BAR_COLORS.length]
+              const sw = optionSwatch(i)
               const percent = phase === 'ready'
                 ? 100 / options.length
                 : displayPercents[i] ?? 0
@@ -264,7 +262,7 @@ export default function PollPage() {
                   style={{
                     width: `${percent}%`,
                     minWidth: 0,
-                    background: color,
+                    background: sw.fill,
                     opacity: phase === 'ready' ? 0.3 : percent === 0 ? 0 : 1,
                     pointerEvents: percent === 0 ? 'none' : undefined,
                     // collapsing中はtransitionなしで即座に再配置し、その後1.2sでアニメーション
@@ -281,8 +279,8 @@ export default function PollPage() {
                   {phase !== 'ready' && (
                     <>
                       {isRevealed && <div className="shine-overlay" />}
-                      <p className="relative font-black text-white leading-tight truncate" style={{ fontSize: '2.2rem', textShadow: '0 1px 3px rgba(0,0,0,0.5)', fontFamily: graphFont }}>{opt.text}</p>
-                      <p className="relative font-black text-white" style={{ fontSize: '3.15rem', textShadow: '0 1px 3px rgba(0,0,0,0.5)', lineHeight: 1, fontFamily: graphFont }}>{Math.round(percent)}%</p>
+                      <p className="relative font-black leading-tight truncate" style={{ fontSize: '2.2rem', color: sw.on, textShadow: onTextShadow(sw), fontFamily: graphFont }}>{opt.text}</p>
+                      <p className="relative font-black" style={{ fontSize: '3.15rem', color: sw.on, textShadow: onTextShadow(sw), lineHeight: 1, fontFamily: graphFont }}>{Math.round(percent)}%</p>
                     </>
                   )}
                 </div>
@@ -296,32 +294,32 @@ export default function PollPage() {
             {options.map((opt, i) => {
               const count = voteCounts.find((v) => v.option_id === opt.id)?.count ?? 0
               const percent = displayPercents[i] ?? 0
-              const color = BAR_COLORS[i % BAR_COLORS.length]
+              const sw = optionSwatch(i)
               return (
                 <div key={opt.id} className="flex items-center gap-2">
-                  <span className="w-4 h-4 flex-shrink-0" style={{ background: color }} />
+                  <span className="w-4 h-4 flex-shrink-0" style={{ background: sw.fill }} />
                   <span className="font-black" style={{ color: '#ffffff' }}>{opt.text}</span>
                   {phase === 'revealed' && (
-                    <><span className="font-black text-lg" style={{ color }}>{realPercents[i]}%</span><span className="text-sm" style={{ color: '#888888' }}>({count}票)</span></>
+                    <><span className="font-black text-lg" style={{ color: sw.fill }}>{realPercents[i]}%</span><span className="text-sm" style={{ color: '#888888' }}>({count}票)</span></>
                   )}
                 </div>
               )
             })}
           </div>
           <div className="flex items-center justify-center gap-6">
-            <span className="text-sm" style={{ color: '#888888' }}>合計 <span className="font-black" style={{ color: '#ffe600' }}>{totalVotes}</span> 票</span>
+            <span className="text-sm" style={{ color: '#888888' }}>合計 <span className="font-black" style={{ color: '#ffff00' }}>{totalVotes}</span> 票</span>
             {phase === 'ready' && (
-              <button onClick={handleStart} style={{ background: '#ffe600', color: '#000000' }} className="font-black px-10 py-4 text-xl transition-opacity hover:opacity-80">
+              <button onClick={handleStart} style={{ background: '#ffff00', color: '#000000' }} className="font-black px-10 py-4 text-xl transition-opacity hover:opacity-80">
                 🎰 スタート！
               </button>
             )}
             {phase === 'suspense' && (
-              <button disabled style={{ background: '#ffe600', color: '#000000', opacity: 0.5 }} className="font-black px-8 py-3 text-lg cursor-not-allowed">
+              <button disabled style={{ background: '#ffff00', color: '#000000', opacity: 0.5 }} className="font-black px-8 py-3 text-lg cursor-not-allowed">
                 🎰 集計中...
               </button>
             )}
             {phase === 'revealed' && (
-              <button onClick={handleReveal} style={{ background: '#ffe600', color: '#000000' }} className="font-black px-8 py-3 transition-opacity hover:opacity-80">
+              <button onClick={handleReveal} style={{ background: '#ffff00', color: '#000000' }} className="font-black px-8 py-3 transition-opacity hover:opacity-80">
                 🙈 結果を隠す
               </button>
             )}
@@ -330,23 +328,23 @@ export default function PollPage() {
       </div>
 
       {/* 右下：アニメーション秒数入力 */}
-      <div className="fixed bottom-6 right-6 flex items-center gap-2" style={{ background: '#111111', border: '2px solid #ffe600', padding: '8px 12px' }}>
-        <label className="text-xs font-black" style={{ color: '#ffe600' }}>秒数</label>
+      <div className="fixed bottom-6 right-6 flex items-center gap-2" style={{ background: '#111111', border: '2px solid #ffff00', padding: '8px 12px' }}>
+        <label className="text-xs font-black" style={{ color: '#ffff00' }}>秒数</label>
         <input
           type="number"
           min={1}
           max={60}
           value={animSeconds}
           onChange={(e) => setAnimSeconds(Math.max(1, Number(e.target.value)))}
-          style={{ background: '#000000', color: '#ffe600', border: '1px solid #ffe600', width: '52px', textAlign: 'center' }}
+          style={{ background: '#000000', color: '#ffff00', border: '1px solid #ffff00', width: '52px', textAlign: 'center' }}
           className="text-sm font-black px-1 py-0.5 focus:outline-none"
         />
-        <span className="text-xs font-black" style={{ color: '#ffe600' }}>秒</span>
+        <span className="text-xs font-black" style={{ color: '#ffff00' }}>秒</span>
         <button
           onClick={toggleSound}
           title="効果音のオン/オフ"
           className="ml-2 text-xs font-black px-2 py-0.5"
-          style={{ background: soundOn ? '#ffe600' : '#333333', color: soundOn ? '#000000' : '#ffe600', border: '1px solid #ffe600' }}
+          style={{ background: soundOn ? '#ffff00' : '#333333', color: soundOn ? '#000000' : '#ffff00', border: '1px solid #ffff00' }}
         >
           {soundOn ? '🔊 SE ON' : '🔇 SE OFF'}
         </button>
@@ -357,8 +355,8 @@ export default function PollPage() {
 
   // ===== 通常の投票画面 =====
   return (
-    <div className="min-h-screen" style={{ background: '#ffe600' }}>
-      <header style={{ background: '#ffe600', borderBottom: '3px solid #000000' }}>
+    <div className="min-h-screen">
+      <header style={{ borderBottom: '3px solid #000000' }}>
         <div className="max-w-2xl mx-auto px-3 py-2 flex items-center gap-3">
           <Link href="/vote" className="font-black text-black hover:opacity-60 transition-opacity text-sm">← 一覧</Link>
           <span className="text-black/40 font-bold">|</span>
@@ -375,7 +373,7 @@ export default function PollPage() {
             {/* 選択肢（1段階目：選択） */}
             <div className="space-y-2 mb-4">
               {options.map((opt, i) => {
-                const color = BAR_COLORS[i % BAR_COLORS.length]
+                const sw = optionSwatch(i)
                 const isVotedSelection = selectedId === opt.id
                 const isPending = pendingId === opt.id
                 return (
@@ -385,17 +383,17 @@ export default function PollPage() {
                         onClick={() => setPendingId(opt.id)}
                         disabled={loading}
                         className="w-full flex items-center gap-3 px-3 py-2 text-left transition-opacity hover:opacity-80 disabled:opacity-50"
-                        style={{ background: isPending ? color : '#ffffff', border: `2.5px solid ${color}` }}
+                        style={{ background: isPending ? sw.fill : '#ffffff', border: `2.5px solid ${sw.ink}` }}
                       >
-                        <span className="w-4 h-4 flex-shrink-0" style={{ background: isPending ? '#ffffff' : color }} />
-                        <span className="font-bold flex-1" style={{ color: isPending ? '#ffffff' : '#000000' }}>{opt.text}</span>
-                        {isPending && <span className="text-lg font-black" style={{ color: '#ffffff' }}>✓</span>}
+                        <span className="w-4 h-4 flex-shrink-0" style={chipStyle(isPending ? sw.on : sw.fill)} />
+                        <span className="font-bold flex-1" style={{ color: isPending ? sw.on : '#000000' }}>{opt.text}</span>
+                        {isPending && <span className="text-lg font-black" style={{ color: sw.on }}>✓</span>}
                       </button>
                     ) : (
                       <div className="flex items-center gap-3">
-                        <span className="w-4 h-4 flex-shrink-0" style={{ background: color }} />
+                        <span className="w-4 h-4 flex-shrink-0" style={chipStyle(sw.fill)} />
                         <span className="text-black font-bold flex-1">{opt.text}</span>
-                        {isVotedSelection && <span className="text-sm font-black" style={{ color }}>✓ あなたの票</span>}
+                        {isVotedSelection && <span className="text-sm font-black" style={{ color: sw.ink }}>✓ あなたの票</span>}
                       </div>
                     )}
                   </div>
@@ -405,7 +403,7 @@ export default function PollPage() {
 
             {/* 確認（2段階目） */}
             {!voted && pendingId && (
-              <div className="mb-4 p-3 text-center" style={{ background: '#f5f5f5', border: '2.5px solid #000000' }}>
+              <div className="mb-4 p-3 text-center" style={{ background: '#f2f2f2', border: '2.5px solid #000000' }}>
                 <p className="text-black font-bold mb-3">
                   「{options.find((o) => o.id === pendingId)?.text}」に投票します。よろしいですか？
                 </p>
@@ -413,7 +411,7 @@ export default function PollPage() {
                   <button
                     onClick={() => handleVote(pendingId)}
                     disabled={loading}
-                    style={{ background: '#000000', color: '#ffe600' }}
+                    style={{ background: '#000000', color: '#ffff00' }}
                     className="font-black px-6 py-2 transition-opacity hover:opacity-80 disabled:opacity-50"
                   >
                     {loading ? '投票中...' : 'この内容で投票する'}
@@ -421,7 +419,7 @@ export default function PollPage() {
                   <button
                     onClick={() => setPendingId(null)}
                     disabled={loading}
-                    style={{ background: '#ffe600', color: '#000000', border: '2px solid #000000' }}
+                    style={{ background: '#ffff00', color: '#000000', border: '2px solid #000000' }}
                     className="font-black px-6 py-2 transition-opacity hover:opacity-80 disabled:opacity-50"
                   >
                     選び直す
@@ -434,11 +432,11 @@ export default function PollPage() {
             <>
             {/* 残り票数（配分式） */}
             {!voted && (
-              <div className="mb-4 flex items-center justify-between px-4 py-2" style={{ background: remaining === 0 ? '#00aa44' : '#000000' }}>
-                <span className="text-sm font-black" style={{ color: remaining === 0 ? '#ffffff' : '#ffe600' }}>
+              <div className="mb-4 flex items-center justify-between px-4 py-2" style={{ background: remaining === 0 ? '#0070c0' : '#000000' }}>
+                <span className="text-sm font-black" style={{ color: remaining === 0 ? '#ffffff' : '#ffff00' }}>
                   持ち票 {totalPoints} 票を配分してください
                 </span>
-                <span className="font-black text-lg" style={{ color: remaining === 0 ? '#ffffff' : '#ffe600' }}>
+                <span className="font-black text-lg" style={{ color: remaining === 0 ? '#ffffff' : '#ffff00' }}>
                   {remaining === 0 ? '✓ 配分完了' : `残り ${remaining} 票`}
                 </span>
               </div>
@@ -447,11 +445,11 @@ export default function PollPage() {
             {/* 選択肢（1段階目：配分） */}
             <div className="space-y-2 mb-4">
               {options.map((opt, i) => {
-                const color = BAR_COLORS[i % BAR_COLORS.length]
+                const sw = optionSwatch(i)
                 const n = allocation[opt.id] ?? 0
                 return (
-                  <div key={opt.id} className="flex items-center gap-3 px-3 py-2" style={{ border: `2.5px solid ${color}`, background: n > 0 ? `${color}1a` : '#ffffff' }}>
-                    <span className="w-4 h-4 flex-shrink-0" style={{ background: color }} />
+                  <div key={opt.id} className="flex items-center gap-3 px-3 py-2" style={{ border: `2.5px solid ${sw.ink}`, background: n > 0 ? `${sw.fill}33` : '#ffffff' }}>
+                    <span className="w-4 h-4 flex-shrink-0" style={chipStyle(sw.fill)} />
                     <span className="text-black font-bold flex-1">{opt.text}</span>
                     {!voted && !confirming ? (
                       <div className="flex items-center gap-2 flex-shrink-0">
@@ -463,18 +461,18 @@ export default function PollPage() {
                         >
                           −
                         </button>
-                        <span className="w-8 text-center font-black text-xl" style={{ color }}>{n}</span>
+                        <span className="w-8 text-center font-black text-xl" style={{ color: sw.ink }}>{n}</span>
                         <button
                           onClick={() => changeAllocation(opt.id, 1)}
                           disabled={remaining === 0}
                           className="w-8 h-8 font-black text-lg transition-opacity hover:opacity-80 disabled:opacity-30"
-                          style={{ background: color, color: '#ffffff', border: '2px solid #000000' }}
+                          style={{ background: sw.fill, color: sw.on, border: '2px solid #000000' }}
                         >
                           ＋
                         </button>
                       </div>
                     ) : (
-                      <span className="text-sm font-black flex-shrink-0" style={{ color }}>{n} 票</span>
+                      <span className="text-sm font-black flex-shrink-0" style={{ color: sw.ink }}>{n} 票</span>
                     )}
                   </div>
                 )
@@ -487,7 +485,7 @@ export default function PollPage() {
                 <button
                   onClick={() => setConfirming(true)}
                   disabled={remaining !== 0}
-                  style={{ background: '#000000', color: '#ffe600' }}
+                  style={{ background: '#000000', color: '#ffff00' }}
                   className="font-black px-6 py-2 transition-opacity hover:opacity-80 disabled:opacity-30"
                 >
                   {remaining === 0 ? 'この配分で進む' : `あと ${remaining} 票配分してください`}
@@ -497,13 +495,13 @@ export default function PollPage() {
 
             {/* 確認（2段階目） */}
             {!voted && confirming && (
-              <div className="mb-4 p-3 text-center" style={{ background: '#f5f5f5', border: '2.5px solid #000000' }}>
+              <div className="mb-4 p-3 text-center" style={{ background: '#f2f2f2', border: '2.5px solid #000000' }}>
                 <p className="text-black font-bold mb-3">この配分で投票します。よろしいですか？</p>
                 <div className="flex items-center justify-center gap-3">
                   <button
                     onClick={handleAllocationVote}
                     disabled={loading}
-                    style={{ background: '#000000', color: '#ffe600' }}
+                    style={{ background: '#000000', color: '#ffff00' }}
                     className="font-black px-6 py-2 transition-opacity hover:opacity-80 disabled:opacity-50"
                   >
                     {loading ? '投票中...' : 'この内容で投票する'}
@@ -511,7 +509,7 @@ export default function PollPage() {
                   <button
                     onClick={() => setConfirming(false)}
                     disabled={loading}
-                    style={{ background: '#ffe600', color: '#000000', border: '2px solid #000000' }}
+                    style={{ background: '#ffff00', color: '#000000', border: '2px solid #000000' }}
                     className="font-black px-6 py-2 transition-opacity hover:opacity-80 disabled:opacity-50"
                   >
                     配分し直す
@@ -524,7 +522,7 @@ export default function PollPage() {
 
           {/* 投票完了メッセージ */}
           {voted && (
-            <div className="p-4 text-center" style={{ background: '#00aa44', border: '2.5px solid #000000' }}>
+            <div className="p-4 text-center" style={{ background: '#0070c0', border: '2.5px solid #000000' }}>
               <p className="text-white font-black text-lg">🎉 投票ありがとうございました！</p>
               <p className="text-white/80 text-sm mt-1">
                 {isAdmin ? '結果はリアルタイムで更新されます' : '結果は管理者が公開するまでお待ちください'}
@@ -538,12 +536,12 @@ export default function PollPage() {
               <div className="flex items-center justify-between mb-3">
                 <p className="text-sm font-black text-black">
                   📋 投票者一覧
-                  <span className="ml-2" style={{ color: '#ff2200' }}>{voterAllocations.length}</span>
+                  <span className="ml-2" style={{ color: '#ff0000' }}>{voterAllocations.length}</span>
                   <span className="text-black/50 font-normal">名が投票済み</span>
                 </p>
                 <button
                   onClick={() => setShowVoterList((v) => !v)}
-                  style={{ background: '#000000', color: '#ffe600' }}
+                  style={{ background: '#000000', color: '#ffff00' }}
                   className="text-xs font-black px-3 py-1 transition-opacity hover:opacity-80"
                 >
                   {showVoterList ? '▲ 閉じる' : '▼ 一覧を見る'}
@@ -555,17 +553,17 @@ export default function PollPage() {
                 ) : (
                   <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1 mb-3">
                     {voterAllocations.map(([name, counts]) => (
-                      <div key={name} className="flex items-start gap-2 text-sm px-3 py-2" style={{ border: '1.5px solid #000000', background: '#ffe600' }}>
+                      <div key={name} className="flex items-start gap-2 text-sm px-3 py-2" style={{ border: '1.5px solid #000000', background: '#f2f2f2' }}>
                         <span className="font-bold text-black flex-1 truncate">{name}</span>
                         <span className="text-black/40 text-xs font-black mt-0.5">→</span>
                         <span className="flex flex-wrap gap-x-3 gap-y-1 justify-end">
                           {options.map((opt, optIndex) => {
                             const n = counts[opt.id] ?? 0
                             if (n === 0) return null
-                            const color = BAR_COLORS[optIndex % BAR_COLORS.length]
+                            const sw = optionSwatch(optIndex)
                             return (
-                              <span key={opt.id} className="flex items-center gap-1.5 font-black" style={{ color }}>
-                                <span className="w-2.5 h-2.5 flex-shrink-0" style={{ background: color }} />
+                              <span key={opt.id} className="flex items-center gap-1.5 font-black" style={{ color: sw.ink }}>
+                                <span className="w-2.5 h-2.5 flex-shrink-0" style={chipStyle(sw.fill)} />
                                 {opt.text}{n > 1 ? ` ${n}` : ''}
                               </span>
                             )
@@ -578,7 +576,7 @@ export default function PollPage() {
               )}
               <div className="mt-4 text-center">
                 <p className="text-sm text-black/50 mb-3">合計 <span className="font-black text-black">{totalVotes}</span> 票</p>
-                <button onClick={handleReveal} style={{ background: '#000000', color: '#ffe600' }} className="font-black px-6 py-2 transition-opacity hover:opacity-80">
+                <button onClick={handleReveal} style={{ background: '#000000', color: '#ffff00' }} className="font-black px-6 py-2 transition-opacity hover:opacity-80">
                   📊 結果を見る
                 </button>
               </div>

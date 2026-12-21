@@ -76,7 +76,7 @@ export default function KattenScorePage() {
   return (
     <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100vh', background: '#000' }}>
       {/* ヘッダー */}
-      <header style={{ background: '#ffe600', borderBottom: '3px solid #000', flexShrink: 0, zIndex: 20 }}>
+      <header className="qol-metal" style={{ borderBottom: '3px solid #000', flexShrink: 0, zIndex: 20 }}>
         <div className="px-6 py-3 flex items-center gap-3">
           <Link href="/katten" className="font-black text-black hover:opacity-60 transition-opacity text-lg">←</Link>
           <span className="font-black text-black text-sm">📺 点数表示</span>
@@ -106,13 +106,13 @@ export default function KattenScorePage() {
             right: '24px',
             zIndex: 10,
             background: 'rgba(0,0,0,0.8)',
-            border: '3px solid #ffe600',
+            border: '3px solid #ffff00',
             padding: '16px 28px',
             textAlign: 'center',
             pointerEvents: 'none',
           }}
         >
-          <p className="font-black" style={{ color: '#ffe600', fontSize: '0.85rem', letterSpacing: '0.15em', marginBottom: '4px' }}>
+          <p className="font-black" style={{ color: '#ffff00', fontSize: '0.85rem', letterSpacing: '0.15em', marginBottom: '4px' }}>
             {currentSelected ?? '未選択'}
           </p>
           <p className="font-black" style={{ color: '#fff', fontSize: '3rem', lineHeight: 1 }}>

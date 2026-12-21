@@ -21,7 +21,7 @@ class PdfErrorBoundary extends Component<{ children: ReactNode }, { hasError: bo
     if (this.state.hasError) {
       return (
         <div style={{ padding: '24px', textAlign: 'center' }}>
-          <p className="font-black text-sm" style={{ color: '#ff2200' }}>PDF表示エラー</p>
+          <p className="font-black text-sm" style={{ color: '#ff0000' }}>PDF表示エラー</p>
         </div>
       )
     }
@@ -58,7 +58,7 @@ export default function PdfViewer({ pdfUrl, currentPage, mutedColor, containerWi
         }
         error={
           <div style={{ padding: '24px', textAlign: 'center' }}>
-            <p className="font-black text-sm" style={{ color: '#ff2200' }}>PDF読み込みエラー</p>
+            <p className="font-black text-sm" style={{ color: '#ff0000' }}>PDF読み込みエラー</p>
           </div>
         }
       >

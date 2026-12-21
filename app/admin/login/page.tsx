@@ -29,7 +29,7 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center" style={{ background: '#ffe600' }}>
+    <div className="min-h-screen flex items-center justify-center">
       <div className="w-full max-w-sm px-6">
         <div className="text-center mb-8">
           <p className="text-5xl mb-3">🔐</p>
@@ -49,12 +49,12 @@ export default function AdminLogin() {
               />
             </div>
             {error && (
-              <p className="text-sm text-center font-bold" style={{ color: '#ff2200' }}>✗ パスワードが間違っています</p>
+              <p className="text-sm text-center font-bold" style={{ color: '#ff0000' }}>✗ パスワードが間違っています</p>
             )}
             <button
               type="submit"
               disabled={loading}
-              style={{ background: '#000000', color: '#ffe600' }}
+              style={{ background: '#000000', color: '#ffff00' }}
               className="w-full font-black py-3 transition-opacity hover:opacity-80 disabled:opacity-50 text-lg"
             >
               {loading ? 'ログイン中...' : 'ログイン'}

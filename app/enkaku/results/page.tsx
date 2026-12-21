@@ -8,11 +8,10 @@ import { supabase } from '@/lib/supabase'
 
 // テーマカラー
 const th = {
-  pageBg: '#ffe600',
   titleColor: '#000000',
   mutedColor: '#444444',
   primaryBg: '#000000',
-  primaryText: '#ffe600',
+  primaryText: '#ffff00',
 }
 
 // 結果レコードの型
@@ -49,9 +48,9 @@ export default function EnkakuResultsPage() {
   }, [router])
 
   return (
-    <div className="min-h-screen" style={{ background: th.pageBg }}>
+    <div className="min-h-screen">
       {/* ヘッダー */}
-      <header style={{ background: th.pageBg, borderBottom: '3px solid #000' }}>
+      <header style={{ borderBottom: '3px solid #000' }}>
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center gap-3">
           <Link href="/enkaku" className="font-black text-black hover:opacity-60 transition-opacity text-lg">←</Link>
           <Image src="/qol_logo.png" alt="QOL" width={80} height={27} style={{ objectFit: 'contain' }} priority />
@@ -73,10 +72,10 @@ export default function EnkakuResultsPage() {
                 style={{ borderBottom: '2px solid #000', background: '#000' }}
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-black text-xs" style={{ color: '#ffe600' }}>#{results.length - i}</span>
-                  <span className="font-black text-sm" style={{ color: '#ffe600' }}>👤 {r.voter_name}</span>
+                  <span className="font-black text-xs" style={{ color: '#ffff00' }}>#{results.length - i}</span>
+                  <span className="font-black text-sm" style={{ color: '#ffff00' }}>👤 {r.voter_name}</span>
                 </div>
-                <span className="font-black text-lg" style={{ color: '#ffe600' }}>
+                <span className="font-black text-lg" style={{ color: '#ffff00' }}>
                   {r.total_score}点
                 </span>
               </div>
@@ -112,7 +111,7 @@ export default function EnkakuResultsPage() {
                         <span
                           key={j}
                           className="font-black text-xs px-2 py-1"
-                          style={{ background: '#f5f5f5', border: '1.5px solid #000' }}
+                          style={{ background: '#f2f2f2', border: '1.5px solid #000' }}
                         >
                           {s.voter_name}：{s.score}点
                         </span>

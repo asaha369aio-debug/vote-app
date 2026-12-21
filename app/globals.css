@@ -5,6 +5,25 @@
   --background: #ffffff;
   --foreground: #171717;
   color-scheme: light;
+
+  /* QOL5 ビジュアルキー（qol5_visual_key.png）の斜めのメタリックグラデーション。
+     赤 → シルバー → 黄 → シルバー → 青。角度と色の位置はキー画像から測った値 */
+  --qol-metal: linear-gradient(152deg, #ff4040 0%, #f2f2f2 26%, #d9d9d9 34%, #ffff00 48%, #c0c0c0 62%, #d9d9d9 75%, #0070c0 100%);
+}
+
+/* 全ページ共通の背景。画面に固定して敷くので、長いページをスクロールしてもグラデーションが伸びない
+   （背景を自前で塗るページ（結果発表・PDF表示など）はその色が上に乗る） */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--qol-metal);
+}
+
+/* 帯やヘッダーにメタリックグラデーションを敷くとき */
+.qol-metal {
+  background: var(--qol-metal);
 }
 
 @theme inline {

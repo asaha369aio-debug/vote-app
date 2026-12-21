@@ -40,7 +40,7 @@ export default function PointsSettingPanel({ kind, label, note, variant = 'defau
     return (
       <div
         className="mb-3 px-3 py-2 flex items-center justify-center gap-2 flex-wrap"
-        style={{ background: '#3d3418', border: '2px solid #8a8060' }}
+        style={{ background: '#000000', border: '2px solid #808080' }}
         title={note}
       >
         <span className="text-sm font-black" style={{ color: '#ffffff' }}>{label}</span>
@@ -61,7 +61,7 @@ export default function PointsSettingPanel({ kind, label, note, variant = 'defau
           onClick={save}
           disabled={saving || Number(input) === points}
           className="text-sm font-black px-3 py-0.5 rounded transition-opacity hover:opacity-85 active:translate-y-px disabled:cursor-default"
-          style={{ background: '#ff2200', color: '#ffffff', border: '2px solid #ffffff', boxShadow: '0 2px 0 rgba(0,0,0,0.4)', opacity: saving ? 0.5 : 1 }}
+          style={{ background: '#ff0000', color: '#ffffff', border: '2px solid #ffffff', boxShadow: '0 2px 0 rgba(0,0,0,0.4)', opacity: saving ? 0.5 : 1 }}
         >
           {saving ? '保存中...' : '保存'}
         </button>
@@ -71,7 +71,7 @@ export default function PointsSettingPanel({ kind, label, note, variant = 'defau
 
   return (
     <div className="mb-3 p-3 flex flex-wrap items-center gap-2" style={{ background: '#000000', border: '2.5px solid #000000' }}>
-      <span className="text-sm font-black" style={{ color: '#ffe600' }}>🔧 {label}</span>
+      <span className="text-sm font-black" style={{ color: '#ffff00' }}>🔧 {label}</span>
       <input
         type="number"
         min={MIN_POINTS}
@@ -79,14 +79,14 @@ export default function PointsSettingPanel({ kind, label, note, variant = 'defau
         value={input}
         onChange={(e) => setInput(e.target.value)}
         className="w-20 px-2 py-1 text-center font-black focus:outline-none"
-        style={{ background: '#ffffff', color: '#000000', border: '2px solid #ffe600' }}
+        style={{ background: '#ffffff', color: '#000000', border: '2px solid #ffff00' }}
       />
-      <span className="text-sm font-black" style={{ color: '#ffe600' }}>票</span>
+      <span className="text-sm font-black" style={{ color: '#ffff00' }}>票</span>
       <button
         onClick={save}
         disabled={saving || Number(input) === points}
         className="text-sm font-black px-3 py-1 transition-opacity hover:opacity-80 disabled:opacity-40"
-        style={{ background: '#ffe600', color: '#000000' }}
+        style={{ background: '#ffff00', color: '#000000' }}
       >
         {saving ? '保存中...' : '保存'}
       </button>

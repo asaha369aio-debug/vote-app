@@ -8,32 +8,31 @@ import { supabase, type Poll } from '@/lib/supabase'
 import { inshoQuestionCategory, questionsOrSelf } from '@/lib/insho'
 import { buildResultsCsv, downloadCsv, fetchAllVotes } from '@/lib/resultsCsv'
 import PointsSettingPanel from '@/components/PointsSettingPanel'
+import { accentEdge, cardSwatch } from '@/lib/palette'
 
 const VOTER_NAME_KEY = 'voterName'
 const SITE_AUTH_KEY = 'siteAuth'
 
-// qol_final_ui_app_top.jpg のデザインに合わせた配色
+// QOL5 ビジュアルキー（qol5_visual_key.png）に合わせた配色
+// ページの背景は全ページ共通のメタリックグラデーション（globals.css）
 const th = {
-  // 上下が淡いオレンジ、中央が明るい黄色のグラデーション
-  pageBg: 'linear-gradient(180deg, #ffd966 0%, #ffff00 35%, #ffd966 100%)',
   headerBorder: '#000000',
-  namePillBg: '#fff2cc',
+  namePillBg: '#ffffff',
   cardBg: '#ffffff', cardBorder: '#000000',
   titleColor: '#000000', mutedColor: '#444444',
-  accents: ['#ff2200', '#0033cc', '#00aa44', '#ff6600'],
   numText: '#ffffff', numBg: '#000000',
-  votedBg: '#00aa44', votedBorder: '#000000', votedText: '#ffffff',
-  dangerBg: '#ff2200', dangerText: '#ffffff',
+  votedBg: '#0070c0', votedBorder: '#000000', votedText: '#ffffff',
+  dangerBg: '#ff0000', dangerText: '#ffffff',
   cancelBg: '#ffffff', cancelText: '#000000',
-  fabBg: '#3d3418', fabText: '#ffffff', fabBorder: '#8a8060',
-  menuBg: '#ffffff', menuBorder: '#000000', menuPrimary: '#000000', menuDanger: '#ff2200',
+  fabBg: '#000000', fabText: '#ffffff', fabBorder: '#808080',
+  menuBg: '#ffffff', menuBorder: '#000000', menuPrimary: '#000000', menuDanger: '#ff0000',
 }
 
 // 各カード（最終投票の一覧と同じデザイン: 左端を色分け）
 const cardStyle = (i: number): React.CSSProperties => ({
   background: th.cardBg,
   border: '2.5px solid #000000',
-  borderLeft: `6px solid ${th.accents[i % 4]}`,
+  ...accentEdge(cardSwatch(i).fill),
 })
 
 export default function InshoPage() {
@@ -109,7 +108,7 @@ export default function InshoPage() {
   if (!voterName) return null
 
   return (
-    <div className="min-h-screen" style={{ background: th.pageBg }}>
+    <div className="min-h-screen">
       {/* ヘッダー: ← ロゴ [分割印象投票] (ユーザー名) ↶ */}
       <header style={{ borderBottom: `1.5px solid ${th.headerBorder}` }}>
         <div className="max-w-2xl mx-auto px-3 py-3 flex items-center gap-1.5">
