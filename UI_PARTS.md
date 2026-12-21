@@ -79,6 +79,7 @@ Figmaなどでデザイン指示をする際にこの名称を使ってくださ
 | **PollCardTimestamp** | 投票作成日時テキスト |
 | **PollCardVotedBadge** | 投票済みのとき表示される「✓ 投票済み」バッジ |
 | **PollCardEditButton** | 管理者用✏️編集ボタン |
+| **PollCardCopyButton** | 管理者用📋コピーボタン（質問文・選択肢・持ち票を複製し、票は引き継がない） |
 | **PollCardDeleteButton** | 管理者用🗑️削除ボタン |
 | **DeleteConfirmRow** | 削除確認表示行（「この投票を削除しますか？」） |
 | **DeleteConfirmButton** | 削除確認行の「削除する」ボタン |
