@@ -30,8 +30,8 @@ Figmaなどでデザイン指示をする際にこの名称を使ってくださ
 
 | 名称 | 説明 |
 |------|------|
-| **SiteAuthCard** | パスワード入力画面のカード枠 |
-| **SiteAuthIcon** | カード上部の🔒絵文字 |
+| **SiteAuthCard** | パスワード入力画面の半透明の白いカード（枠線なし・白75%） |
+| **SiteAuthVisualKey** | カード上部のQOL5ビジュアルキー画像（`public/qol5_visual_key.png`。図形の外側は透明） |
 | **SiteAuthTitle** | 「パスワードを入力」の見出しテキスト |
 | **SiteAuthSubtext** | カード内の説明文テキスト |
 | **SitePasswordInput** | パスワード入力テキストフィールド |

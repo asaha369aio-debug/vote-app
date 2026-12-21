@@ -165,8 +165,19 @@ export default function Home() {
   if (!siteAuthed) {
     return (
       <div className="min-h-screen flex items-center justify-center px-6">
-        <div style={{ background: th.cardBg, border: `2.5px solid ${th.cardBorder}`, padding: '32px', maxWidth: '360px', width: '100%' }}>
-          <p className="text-4xl text-center mb-4">🔒</p>
+        {/* 白いカードを少し透過させ、背景のグラデーションがうっすら透けるようにする */}
+        <div style={{ background: 'rgba(255,255,255,0.75)', padding: '32px', maxWidth: '360px', width: '100%' }}>
+          {/* QOL5 ビジュアルキー（図形の外側の白を透明にしたPNG）。最初に見える画像なので先に読み込む */}
+          <Image
+            src="/qol5_visual_key.png"
+            alt="QOL5"
+            width={1280}
+            height={720}
+            sizes="296px"
+            loading="eager"
+            className="mb-4"
+            style={{ width: '100%', height: 'auto' }}
+          />
           <h1 className="text-2xl font-black text-center mb-2" style={{ color: th.titleColor }}>パスワードを入力</h1>
           <p className="text-sm text-center mb-6" style={{ color: th.mutedColor }}>このサイトへのアクセスにはパスワードが必要です</p>
           <form onSubmit={handleSitePasswordSubmit} className="space-y-4">
