@@ -46,6 +46,7 @@ export default function InshoPage() {
   const [floatingMenuOpen, setFloatingMenuOpen] = useState(false)
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
+  const [copyingId, setCopyingId] = useState<string | null>(null)
 
   const [exporting, setExporting] = useState(false)
   // 全項目・全質問の結果を1つのCSVにまとめて出力する
@@ -76,6 +77,9 @@ export default function InshoPage() {
     setReloading(false)
   }
 
+  // 先頭に追加する（コピー直後の追加とリアルタイム通知の両方で届くので、同じ項目は1回だけ）
+  const addPoll = (poll: Poll) => setPolls((prev) => (prev.some((p) => p.id === poll.id) ? prev : [poll, ...prev]))
+
   useEffect(() => {
     // 未認証なら入口へ戻す
     if (sessionStorage.getItem(SITE_AUTH_KEY) !== '1') { router.replace('/'); return }
@@ -87,7 +91,7 @@ export default function InshoPage() {
 
     const channel = supabase.channel('polls-list-insho')
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'polls', filter: 'category=eq.insho' }, (payload) => {
-        setPolls((prev) => [payload.new as Poll, ...prev])
+        addPoll(payload.new as Poll)
       }).subscribe()
     return () => { supabase.removeChannel(channel) }
   }, [])
@@ -99,6 +103,20 @@ export default function InshoPage() {
     const res = await fetch(`/api/admin/polls/${pollId}`, { method: 'DELETE' })
     if (res.ok) setPolls((prev) => prev.filter((p) => p.id !== pollId))
     setConfirmDeleteId(null); setDeletingId(null)
+  }
+  // タイトル・全質問・選択肢・持ち票をそのまま複製する（票は引き継がない）。複製は一覧の先頭に入る
+  const handleCopyPoll = async (pollId: string) => {
+    setCopyingId(pollId)
+    try {
+      const res = await fetch(`/api/admin/insho/${pollId}/copy`, { method: 'POST' })
+      if (!res.ok) throw new Error()
+      const { poll } = await res.json()
+      addPoll(poll)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } catch {
+      alert('コピーに失敗しました。もう一度お試しください。')
+    }
+    setCopyingId(null)
   }
   const handleNameEdit = (e: React.FormEvent) => {
     e.preventDefault(); const trimmed = editNameInput.trim(); if (!trimmed) return
@@ -196,6 +214,9 @@ export default function InshoPage() {
                         {isAdmin && (
                           <div className="flex items-center gap-1 flex-shrink-0 mt-0.5">
                             <Link href={`/insho/edit/${poll.id}`} className="hover:opacity-60 transition-opacity text-base" style={{ color: th.mutedColor }} title="編集" aria-label="編集">✏️</Link>
+                            <button onClick={() => handleCopyPoll(poll.id)} disabled={copyingId !== null} className="hover:opacity-60 transition-opacity text-base disabled:opacity-40" style={{ color: th.mutedColor }} title="コピー（票は引き継がない）" aria-label="コピー">
+                              {copyingId === poll.id ? '⏳' : '📋'}
+                            </button>
                             <button onClick={() => setConfirmDeleteId(poll.id)} className="hover:opacity-60 transition-opacity text-base" style={{ color: th.mutedColor }} title="削除" aria-label="削除">🗑️</button>
                           </div>
                         )}
